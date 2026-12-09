@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -16,7 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"C:\\Users\\Nuaym Shingeti\\AppData\\Local\\Python\\bin\\python.exe" --version'
+               bat '"C:\\Users\\Nuaym Shingeti\\AppData\\Local\\Python\\bin\\python.exe"'
             }
         }
 
@@ -29,7 +28,7 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            }
+                  }
         }
     }
 
